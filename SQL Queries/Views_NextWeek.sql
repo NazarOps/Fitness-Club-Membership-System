@@ -32,3 +32,4 @@ GO
 SELECT * FROM dbo.v_UsersWithAccountAndRole ORDER BY UserID;
 SELECT * FROM dbo.v_UpcomingClassSchedule ORDER BY StartTime;
 GO
+

@@ -1,6 +1,15 @@
 USE FitnessClubDatabase;
 GO
 
---SELECT * FROM dbo.[User];
---SELECT * FROM dbo.Account;
---SELECT * FROM dbo.Membership;
+DELETE FROM dbo.ClassEnrollment;
+DELETE FROM dbo.ClassSchedule;
+DELETE FROM dbo.Class;
+DELETE FROM dbo.CheckIn;
+DELETE FROM dbo.Payment;
+DELETE FROM dbo.Membership;
+DELETE FROM dbo.Account;
+DELETE FROM dbo.[User];
+DELETE FROM dbo.Role;
+DELETE FROM dbo.MembershipType;
+DELETE FROM dbo.Equipment;
+GO
