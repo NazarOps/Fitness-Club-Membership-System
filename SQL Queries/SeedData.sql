@@ -33,3 +33,12 @@ GO
 --('emma@demo.se', 'HASH', 4, 1),
 --('liam@demo.se', 'HASH', 5, 1),
 --('olivia@demo.se', 'HASH', 6, 3);
+
+--INSERT INTO dbo.ClassSchedule (ClassID, StartTime, EndTime)
+--VALUES
+--(1, DATEADD(day, 1, DATEADD(hour, 18, CAST(GETDATE() AS datetime))),
+--    DATEADD(day, 1, DATEADD(hour, 19, CAST(GETDATE() AS datetime)))),
+--(2, DATEADD(day, 2, DATEADD(hour, 17, CAST(GETDATE() AS datetime))),
+--    DATEADD(day, 2, DATEADD(hour, 18, CAST(GETDATE() AS datetime)))),
+--(3, DATEADD(day, 3, DATEADD(hour, 16, CAST(GETDATE() AS datetime))),
+--    DATEADD(day, 3, DATEADD(hour, 17, CAST(GETDATE() AS datetime))));
