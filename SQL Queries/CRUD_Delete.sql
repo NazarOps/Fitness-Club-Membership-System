@@ -1,6 +1,9 @@
 USE FitnessClubDatabase;
 GO
 
+/* ska raderas i denna ordning */
+
+DELETE FROM dbo.UserRole;
 DELETE FROM dbo.ClassEnrollment;
 DELETE FROM dbo.ClassSchedule;
 DELETE FROM dbo.Class;
