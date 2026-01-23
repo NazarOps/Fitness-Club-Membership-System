@@ -12,4 +12,6 @@ public partial class CheckIn
     public DateTime CheckInTime { get; set; }
 
     public virtual User User { get; set; } = null!;
+
+    // to be continued
 }

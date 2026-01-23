@@ -11,7 +11,7 @@ public partial class Membership
 
     public int MembershipTypeId { get; set; }
 
-    public bool? IsActive { get; set; }
+    public bool IsActive { get; set; }
 
     public DateOnly StartDate { get; set; }
 

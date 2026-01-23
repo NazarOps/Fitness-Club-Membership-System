@@ -11,7 +11,7 @@ public partial class Account
 
     public string PasswordHash { get; set; } = null!;
 
-    public DateTime? CreatedAt { get; set; }
+    public DateTime CreatedAt { get; set; }
 
     public int UserId { get; set; }
 

@@ -14,4 +14,7 @@ public partial class Payment
     public int Amount { get; set; }
 
     public virtual Membership Membership { get; set; } = null!;
+
+
+    // to be continued
 }

@@ -47,17 +47,15 @@ public partial class FitnessClubDatabaseContext : DbContext
     {
         modelBuilder.Entity<Account>(entity =>
         {
-            entity.HasKey(e => e.AccountId).HasName("PK__Account__349DA5863008F3D1");
-
             entity.ToTable("Account");
 
-            entity.HasIndex(e => e.UserId, "UQ__Account__1788CCAD0BF66893").IsUnique();
+            entity.HasIndex(e => e.Email, "UQ_Account_Email").IsUnique();
 
-            entity.HasIndex(e => e.Email, "UQ__Account__A9D105346E925C14").IsUnique();
+            entity.HasIndex(e => e.UserId, "UQ_Account_User").IsUnique();
 
             entity.Property(e => e.AccountId).HasColumnName("AccountID");
             entity.Property(e => e.CreatedAt)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("(getdate())", "DF_Account_CreatedAt")
                 .HasColumnType("datetime");
             entity.Property(e => e.Email)
                 .HasMaxLength(60)
@@ -81,13 +79,11 @@ public partial class FitnessClubDatabaseContext : DbContext
 
         modelBuilder.Entity<CheckIn>(entity =>
         {
-            entity.HasKey(e => e.CheckInId).HasName("PK__CheckIn__E64976A41241886D");
-
             entity.ToTable("CheckIn");
 
             entity.Property(e => e.CheckInId).HasColumnName("CheckInID");
             entity.Property(e => e.CheckInTime)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("(getdate())", "DF_CheckIn_Time")
                 .HasColumnType("datetime");
             entity.Property(e => e.UserId).HasColumnName("UserID");
 
@@ -99,9 +95,9 @@ public partial class FitnessClubDatabaseContext : DbContext
 
         modelBuilder.Entity<Class>(entity =>
         {
-            entity.HasKey(e => e.ClassId).HasName("PK__Class__CB1927A042AA29AC");
-
             entity.ToTable("Class");
+
+            entity.HasIndex(e => e.Name, "UQ_Class_Name").IsUnique();
 
             entity.Property(e => e.ClassId).HasColumnName("ClassID");
             entity.Property(e => e.Description)
@@ -136,7 +132,7 @@ public partial class FitnessClubDatabaseContext : DbContext
 
         modelBuilder.Entity<ClassSchedule>(entity =>
         {
-            entity.HasKey(e => e.ScheduleId).HasName("PK__ClassSch__9C8A5B691FADF5E1");
+            entity.HasKey(e => e.ScheduleId);
 
             entity.ToTable("ClassSchedule");
 
@@ -168,8 +164,6 @@ public partial class FitnessClubDatabaseContext : DbContext
 
         modelBuilder.Entity<Equipment>(entity =>
         {
-            entity.HasKey(e => e.EquipmentId).HasName("PK__Equipmen__34474599D5A67FE2");
-
             entity.Property(e => e.EquipmentId).HasColumnName("EquipmentID");
             entity.Property(e => e.Brand)
                 .HasMaxLength(60)
@@ -178,12 +172,10 @@ public partial class FitnessClubDatabaseContext : DbContext
 
         modelBuilder.Entity<Membership>(entity =>
         {
-            entity.HasKey(e => e.MembershipId).HasName("PK__Membersh__92A78599254D98D2");
-
             entity.ToTable("Membership");
 
             entity.Property(e => e.MembershipId).HasColumnName("MembershipID");
-            entity.Property(e => e.IsActive).HasDefaultValue(true);
+            entity.Property(e => e.IsActive).HasDefaultValue(true, "DF_Membership_IsActive");
             entity.Property(e => e.MembershipTypeId).HasColumnName("MembershipTypeID");
             entity.Property(e => e.UserId).HasColumnName("UserID");
 
@@ -200,9 +192,9 @@ public partial class FitnessClubDatabaseContext : DbContext
 
         modelBuilder.Entity<MembershipType>(entity =>
         {
-            entity.HasKey(e => e.MembershipTypeId).HasName("PK__Membersh__F35A3E5950AD8316");
-
             entity.ToTable("MembershipType");
+
+            entity.HasIndex(e => e.Name, "UQ_MembershipType_Name").IsUnique();
 
             entity.Property(e => e.MembershipTypeId).HasColumnName("MembershipTypeID");
             entity.Property(e => e.AccessLevel)
@@ -215,12 +207,13 @@ public partial class FitnessClubDatabaseContext : DbContext
 
         modelBuilder.Entity<Payment>(entity =>
         {
-            entity.HasKey(e => e.TransactionId).HasName("PK__Payment__55433A4BAF28A17A");
+            entity.HasKey(e => e.TransactionId);
 
             entity.ToTable("Payment");
 
             entity.Property(e => e.TransactionId).HasColumnName("TransactionID");
             entity.Property(e => e.MembershipId).HasColumnName("MembershipID");
+            entity.Property(e => e.TransactionDate).HasDefaultValueSql("(CONVERT([date],getdate()))", "DF_Payment_TransactionDate");
 
             entity.HasOne(d => d.Membership).WithMany(p => p.Payments)
                 .HasForeignKey(d => d.MembershipId)
@@ -230,9 +223,9 @@ public partial class FitnessClubDatabaseContext : DbContext
 
         modelBuilder.Entity<Role>(entity =>
         {
-            entity.HasKey(e => e.RoleId).HasName("PK__Role__8AFACE3AFD08AC41");
-
             entity.ToTable("Role");
+
+            entity.HasIndex(e => e.Name, "UQ_Role_Name").IsUnique();
 
             entity.Property(e => e.RoleId).HasColumnName("RoleID");
             entity.Property(e => e.Name)
@@ -244,18 +237,32 @@ public partial class FitnessClubDatabaseContext : DbContext
         {
             entity.ToTable("User");
 
-            entity.Property(e => e.UserId)
-                .ValueGeneratedNever()
-                .HasColumnName("UserID");
+            entity.Property(e => e.UserId).HasColumnName("UserID");
             entity.Property(e => e.FirstName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
             entity.Property(e => e.LastName)
                 .HasMaxLength(30)
                 .IsUnicode(false);
-            entity.Property(e => e.UserName)
-                .HasMaxLength(30)
-                .IsFixedLength();
+
+            entity.HasMany(d => d.Roles).WithMany(p => p.Users)
+                .UsingEntity<Dictionary<string, object>>(
+                    "UserRole",
+                    r => r.HasOne<Role>().WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK_UserRole_Role"),
+                    l => l.HasOne<User>().WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK_UserRole_User"),
+                    j =>
+                    {
+                        j.HasKey("UserId", "RoleId");
+                        j.ToTable("UserRole");
+                        j.IndexerProperty<int>("UserId").HasColumnName("UserID");
+                        j.IndexerProperty<int>("RoleId").HasColumnName("RoleID");
+                    });
         });
 
         OnModelCreatingPartial(modelBuilder);
