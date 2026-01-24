@@ -115,7 +115,7 @@ CRUD operations are demonstrated using SQL scripts:
 
 ---
 
-## Joins & Queries (VG Level)
+## Joins & Queries 
 The project includes advanced queries:
 - **JOINs across 3+ tables**
 - **LEFT JOINs** to handle missing relationships
