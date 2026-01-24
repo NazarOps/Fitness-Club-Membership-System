@@ -149,7 +149,7 @@ Examples:
 
 ## Console Application
 
-A .NET Console Application is included as a **VG bonus**.
+A .NET Console Application is included
 
 ### Features
 - Connects to SQL Server using Entity Framework Core
