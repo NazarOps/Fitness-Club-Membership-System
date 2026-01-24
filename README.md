@@ -56,23 +56,6 @@ An ER diagram is included in the repository and matches the final database schem
 
 ---
 
-## SQL Script Structure
-/SQL Queries/
-│
-├── 01_CreateDatabase.sql
-├── 02_CreateTables.sql
-├── 03_SeedData.sql
-├── 04_CRUD_Insert.sql
-├── 05_CRUD_Select.sql
-├── 06_CRUD_Update.sql
-├── 07_CRUD_Delete.sql
-├── 08_Joins_Queries.sql
-├── 09_Views_NextWeek.sql
-└── 10_StoredProcedures_NextWeek.sql
-
-
----
-
 ## Script Execution Order (IMPORTANT)
 Run the SQL files **in this exact order**:
 
