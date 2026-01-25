@@ -165,6 +165,8 @@ When running the console application:
 - Login requires **email + password**
 - Passwords are stored as placeholders (hashing planned)
 
+- If the application says "you must be logged in" after trying to enroll in a class, log out and log in again (minor bug that will get fixed)
+
 ---
 
 ## Security Notes
